@@ -1,69 +1,136 @@
-import Image from "next/image";
-
-export default function Home() {
+export default function Accueil() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <div className="text-slate-800">
+      {/* ===== NAVIGATION ===== */}
+      <nav className="sticky top-0 z-10 flex items-center justify-between bg-white px-8 py-4 shadow-sm">
+        <div className="text-2xl font-extrabold text-green-800">
+          Gere<span className="text-green-600">Ma</span>Boutik
+        </div>
+        <div className="flex items-center gap-6">
+          <a href="#fonctions" className="hidden font-semibold hover:text-green-700 md:inline">
+            Fonctionnalités
+          </a>
+          <a href="#prix" className="hidden font-semibold hover:text-green-700 md:inline">
+            Prix
+          </a>
+          <a href="#" className="rounded-xl border-2 border-green-600 px-5 py-2.5 font-bold text-green-800 hover:bg-green-100">
+            Se connecter
+          </a>
+          <a href="#" className="rounded-xl bg-green-600 px-5 py-2.5 font-bold text-white hover:bg-green-700">
+            Essai gratuit
+          </a>
+        </div>
+      </nav>
+
+      {/* ===== HÉRO ===== */}
+      <section className="grid items-center gap-10 bg-gradient-to-br from-green-50 to-white px-8 py-16 md:grid-cols-2 md:py-24">
+        <div>
+          <h1 className="mb-5 text-4xl font-extrabold leading-tight md:text-5xl">
+            Gérez votre boutique <span className="text-green-600">depuis votre téléphone</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mb-8 text-lg leading-relaxed text-slate-500">
+            Ventes, stock, dépenses, factures : tout dans une seule application.
+            Fini le cahier et les calculs de tête — sachez enfin combien vous
+            gagnez vraiment, chaque jour.
           </p>
+          <div className="flex flex-wrap gap-4">
+            <a href="#" className="rounded-xl bg-green-600 px-7 py-3.5 font-bold text-white hover:bg-green-700">
+              Démarrer l'essai gratuit
+            </a>
+            <a
+              href="https://wa.me/221762337640"
+              className="rounded-xl border-2 border-green-600 px-7 py-3.5 font-bold text-green-800 hover:bg-green-100"
+            >
+              💬 Nous écrire sur WhatsApp
+            </a>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
+
+        {/* Aperçu tableau de bord */}
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xl shadow-green-600/10">
+          <h3 className="mb-4 font-bold text-green-800">📊 Tableau de bord — Aujourd'hui</h3>
+          <div className="mb-3 rounded-xl bg-green-100 p-4">
+            <div className="text-sm text-slate-500">Ventes du jour</div>
+            <div className="text-2xl font-extrabold text-green-800">145 000 FCFA</div>
+          </div>
+          <div className="mb-3 rounded-xl bg-green-100 p-4">
+            <div className="text-sm text-slate-500">Bénéfice estimé</div>
+            <div className="text-2xl font-extrabold text-green-800">38 500 FCFA</div>
+          </div>
+          <div className="mb-3 rounded-xl bg-red-100 p-4">
+            <div className="text-sm text-slate-500">⚠️ Stock bas : Huile 5L (3 restants)</div>
+            <div className="text-2xl font-extrabold text-red-700">Réapprovisionner</div>
+          </div>
+          <div className="rounded-xl bg-green-100 p-4">
+            <div className="text-sm text-slate-500">Factures créées ce mois</div>
+            <div className="text-2xl font-extrabold text-green-800">86</div>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== FONCTIONNALITÉS ===== */}
+      <section id="fonctions" className="px-8 py-20">
+        <h2 className="mb-3 text-center text-3xl font-extrabold">Tout pour gérer votre business</h2>
+        <p className="mb-12 text-center text-slate-500">
+          Pensé pour les boutiques au Sénégal — simple comme WhatsApp.
+        </p>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            ["🧾", "Ventes & Factures", "Enregistrez une vente en 10 secondes et envoyez la facture PDF à votre client sur WhatsApp."],
+            ["📦", "Stock en temps réel", "Sachez toujours ce qu'il reste en rayon. Alerte automatique quand un produit baisse."],
+            ["💰", "Dépenses contrôlées", "Notez chaque dépense avec photo du justificatif. Vos comptes restent propres."],
+            ["📈", "Tableau de bord", "Chiffre d'affaires, bénéfices, meilleurs produits : tout en un coup d'œil."],
+            ["👥", "Vendeurs & rôles", "Ajoutez vos employés : ils enregistrent les ventes, vous gardez le contrôle."],
+            ["📱", "Mobile Money", "Payez votre abonnement avec Wave ou Orange Money, sans carte bancaire."],
+          ].map(([icone, titre, texte]) => (
+            <div key={titre} className="rounded-2xl border border-slate-200 bg-white p-7 hover:-translate-y-1 hover:shadow-lg hover:shadow-green-600/10">
+              <div className="mb-3 text-3xl">{icone}</div>
+              <h3 className="mb-2 font-bold">{titre}</h3>
+              <p className="text-sm leading-relaxed text-slate-500">{texte}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ===== PRIX ===== */}
+      <section id="prix" className="bg-slate-50 px-8 py-20">
+        <h2 className="mb-3 text-center text-3xl font-extrabold">Un prix simple, sans surprise</h2>
+        <p className="mb-12 text-center text-slate-500">Essai gratuit de 14 jours. Sans engagement.</p>
+        <div className="mx-auto max-w-sm rounded-3xl border-[3px] border-green-600 bg-white p-10 text-center shadow-xl shadow-green-600/15">
+          <h3 className="font-bold">Formule Boutique</h3>
+          <div className="my-3 text-5xl font-black text-green-800">3 000 FCFA</div>
+          <div className="mb-7 text-slate-500">par mois · paiement Wave ou Orange Money</div>
+          <ul className="mb-8 space-y-2 text-left">
+            {[
+              "Ventes illimitées & factures PDF",
+              "Stock & alertes en temps réel",
+              "Dépenses avec justificatifs",
+              "Jusqu'à 5 employés",
+              "Rapports mensuels",
+              "Support WhatsApp 7j/7",
+            ].map((item) => (
+              <li key={item} className="border-b border-dashed border-slate-200 py-2">
+                <span className="mr-1 font-black text-green-600">✓</span> {item}
+              </li>
+            ))}
+          </ul>
+          <a href="#" className="block w-full rounded-xl bg-green-600 px-7 py-3.5 font-bold text-white hover:bg-green-700">
+            Commencer l'essai gratuit
           </a>
         </div>
-      </main>
+      </section>
+
+      {/* ===== PIED DE PAGE ===== */}
+      <footer className="bg-green-800 px-8 py-10 text-center text-white">
+        <p className="font-bold">GereMaBoutik — fait avec ❤️ au Sénégal.</p>
+        <p className="mt-3 text-sm">
+          <a href="#" className="text-green-200 hover:underline">Conditions d'utilisation</a>
+          {" · "}
+          <a href="#" className="text-green-200 hover:underline">Confidentialité</a>
+          {" · "}
+          <a href="https://wa.me/221762337640" className="text-green-200 hover:underline">Support WhatsApp</a>
+        </p>
+      </footer>
     </div>
   );
 }
